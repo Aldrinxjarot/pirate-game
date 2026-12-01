@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltwake — a pirate's chart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sea" width="1280" height="800"></canvas>
+
+  <aside id="panel">
+    <h1 id="game-title">SALTWAKE</h1>
+    <p id="ship-line">Sloop <em>Petrel</em> · <span id="port-name">Tortuga roads</span></p>
+
+    <div class="panel-block">
+      <h2>Ship</h2>
+      <div class="meter"><span class="meter-label">Hull</span><div class="meter-track"><div id="hull-fill" class="meter-fill hull"></div></div><span id="hull-num" class="meter-num">60</span></div>
+      <div class="meter"><span class="meter-label">Sails</span><div class="meter-track"><div id="sail-fill" class="meter-fill sail"></div></div><span id="sail-num" class="meter-num">Full</span></div>
+      <div class="meter"><span class="meter-label">Guns</span><div class="meter-track"><div id="gun-fill" class="meter-fill gun"></div></div><span id="gun-num" class="meter-num">Ready</span></div>
+    </div>
+
+    <div class="panel-block">
+      <h2>Crew &amp; cargo</h2>
+      <table id="crew-table">
+        <tr><td>Gold doubloons</td><td id="stat-gold" class="num">25</td></tr>
+        <tr><td>Crew hands</td><td id="stat-crew" class="num">8</td></tr>
+        <tr><td>Cannons</td><td id="stat-guns" class="num">4</td></tr>
+        <tr><td>Hold</td><td id="stat-hold" class="num">0 / 12</td></tr>
+      </table>
+      <ul id="cargo-list"></ul>
+    </div>
+
+    <div class="panel-block">
+      <h2>Wind</h2>
+      <div id="wind-row">
+        <canvas id="compass" width="72" height="72"></canvas>
+        <p id="wind-text">Nor'easter, fresh<br><span id="wind-speed">Fill your sails on a reach.</span></p>
+      </div>
+    </div>
+
+    <div class="panel-block" id="legend-block">
+      <h2>The chart</h2>
+      <p id="objective">Amass <b>1,000 doubloons</b> and the Saltwake is yours. Dig the X's, sink or scatter the king's sloops, sell rich at port.</p>
+      <p id="controls">W/S sails · A/D helm · Mouse aims the broadside, click fires · E dig / dock · P port ledger</p>
+    </div>
+  </aside>
+
+  <div id="banner" class="hidden">
+    <h1 id="banner-title">SALTWAKE</h1>
+    <p id="banner-text"></p>
+    <button id="banner-button">Set sail</button>
+  </div>
+
+  <div id="port-screen" class="hidden">
+    <h1 id="port-title">Port Royal</h1>
+    <p id="port-flavour"></p>
+    <table id="port-table"></table>
+    <div id="port-actions"></div>
+    <button id="port-leave">Back to sea</button>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/world.js"></script>
+<script src="src/ships.js"></script>
+<script src="src/combat.js"></script>
+<script src="src/render.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

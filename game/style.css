@@ -1,0 +1,212 @@
+/* Saltwake — parchment chart, deep sea ink, brass and tar. */
+:root {
+  --parchment: #e8d9b0;
+  --parchment-dark: #d9c48f;
+  --ink: #22303c;
+  --sea-deep: #173f4e;
+  --brass: #b98a2f;
+  --tar: #14100b;
+  --blood: #9c3524;
+  --foam: #eef3e6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0d1b22;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--sea-deep);
+}
+
+#sea {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+/* ---- the crew & cargo panel ---- */
+#panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 264px;
+  height: 800px;
+  padding: 18px 18px 12px;
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 90, 30, 0.05) 0 2px, transparent 2px 5px),
+    linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  border-left: 3px solid var(--brass);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+}
+
+#game-title {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: var(--tar);
+  border-bottom: 2px solid var(--brass);
+  padding-bottom: 6px;
+}
+
+#ship-line {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.panel-block {
+  margin-top: 14px;
+  border-top: 1px solid rgba(34, 48, 60, 0.35);
+  padding-top: 10px;
+}
+
+.panel-block h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blood);
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.meter-label { width: 38px; }
+.meter-num { width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.meter-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(34, 48, 60, 0.25);
+  border: 1px solid rgba(34, 48, 60, 0.5);
+}
+
+.meter-fill { height: 100%; width: 100%; transition: width 0.25s ease; }
+.meter-fill.hull { background: #7a4b21; }
+.meter-fill.sail { background: #2e6b7a; }
+.meter-fill.gun { background: #9c3524; }
+
+#crew-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+#crew-table td { padding: 2px 0; }
+#crew-table td.num { text-align: right; font-weight: bold; font-variant-numeric: tabular-nums; }
+
+#cargo-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+#cargo-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  border-bottom: 1px dotted rgba(34, 48, 60, 0.4);
+}
+
+#cargo-list li.empty { border-bottom: none; font-style: italic; }
+
+#wind-row { display: flex; gap: 10px; align-items: center; }
+#compass { flex: none; }
+#wind-text { margin: 0; font-size: 13px; line-height: 1.45; }
+#wind-speed { font-style: italic; font-size: 12px; }
+
+#objective, #controls { font-size: 12.5px; line-height: 1.5; margin: 6px 0; }
+#controls { font-style: italic; }
+
+/* ---- banners, port, toast ---- */
+#banner, #port-screen {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+  max-height: 720px;
+  overflow: auto;
+  padding: 28px 36px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 90, 30, 0.05) 0 2px, transparent 2px 5px),
+    linear-gradient(160deg, var(--parchment), var(--parchment-dark));
+  border: 3px double var(--brass);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+
+#banner h1, #port-screen h1 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  letter-spacing: 3px;
+}
+
+#banner-text, #port-flavour { font-size: 15px; line-height: 1.55; }
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding: 9px 22px;
+  margin-top: 14px;
+  color: var(--foam);
+  background: var(--sea-deep);
+  border: 2px solid var(--brass);
+  cursor: pointer;
+}
+
+button:hover { background: #1f5265; }
+button:disabled { opacity: 0.45; cursor: default; }
+
+#port-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: left;
+}
+
+#port-table td, #port-table th { padding: 5px 4px; border-bottom: 1px dotted rgba(34, 48, 60, 0.4); }
+#port-table td.num, #port-table th.num { text-align: right; }
+#port-table button { margin: 0; padding: 4px 12px; font-size: 13px; }
+
+#port-actions { margin-top: 8px; font-size: 14px; }
+
+#toast {
+  position: absolute;
+  z-index: 4;
+  left: 508px;
+  bottom: 26px;
+  transform: translateX(-50%);
+  max-width: 640px;
+  padding: 10px 22px;
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  color: var(--foam);
+  background: rgba(20, 16, 11, 0.82);
+  border: 1px solid var(--brass);
+}
+
+.hidden { display: none !important; }
